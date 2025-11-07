@@ -6,11 +6,11 @@ class Personas
     private $table = "contacts";
 
     public $id;
-    public $nombres;
-    public $apellidos;
-    public $direccion;
-    public $telefono;
-    public $foto;
+    public $name;
+    public $phone;
+    public $latitude;
+    public $longitude;
+    public $image_path;
 
     // Constructor de la clase personas
     public function __construct($db)
@@ -34,18 +34,18 @@ class Personas
         $comando = $this->conexion->prepare($consulta);
 
         // Sanitizacion
-        $this->nombres = htmlspecialchars(strip_tags($this->nombres));
-        $this->apellidos = htmlspecialchars(strip_tags($this->apellidos));
-        $this->direccion = htmlspecialchars(strip_tags($this->direccion));
-        $this->telefono = htmlspecialchars(strip_tags($this->telefono));
-        $this->foto = htmlspecialchars(strip_tags($this->foto));
+        $this->name = htmlspecialchars(strip_tags($this->name));
+        $this->phone = htmlspecialchars(strip_tags($this->phone));
+        $this->latitude = htmlspecialchars(strip_tags($this->latitude));
+        $this->longitude = htmlspecialchars(strip_tags($this->longitude));
+        $this->image_path = htmlspecialchars(strip_tags($this->image_path));
 
         // bind data
-        $comando->bindParam(":nombres", $this->nombres);
-        $comando->bindParam(":apellidos", $this->apellidos);
-        $comando->bindParam(":direccion", $this->direccion);
-        $comando->bindParam(":telefono", $this->telefono);
-        $comando->bindParam(":foto", $this->foto);
+        $comando->bindParam(":name", $this->name);
+        $comando->bindParam(":phone", $this->phone);
+        $comando->bindParam(":latitude", $this->latitude);
+        $comando->bindParam(":longitude", $this->longitude);
+        $comando->bindParam(":image_path", $this->image_path);
 
         if($comando->execute())
         {
@@ -70,29 +70,29 @@ class Personas
     public function updatePerson()
     {
         $consulta = "UPDATE " . $this->table . " SET 
-                        nombres = :nombres,
-                        apellidos = :apellidos,
-                        direccion = :direccion,
-                        telefono = :telefono,
-                        foto = :foto
+                        name = :name,
+                        phone = :phone,
+                        latitude = :latitude,
+                        longitude = :longitude,
+                        image_path = :image_path
                     WHERE id = :id";
 
         $comando = $this->conexion->prepare($consulta);
 
         // Sanitización
-        $this->nombres = htmlspecialchars(strip_tags($this->nombres));
-        $this->apellidos = htmlspecialchars(strip_tags($this->apellidos));
-        $this->direccion = htmlspecialchars(strip_tags($this->direccion));
-        $this->telefono = htmlspecialchars(strip_tags($this->telefono));
-        $this->foto = htmlspecialchars(strip_tags($this->foto));
+        $this->name = htmlspecialchars(strip_tags($this->name));
+        $this->phone = htmlspecialchars(strip_tags($this->phone));
+        $this->latitude = htmlspecialchars(strip_tags($this->latitude));
+        $this->longitude = htmlspecialchars(strip_tags($this->longitude));
+        $this->image_path = htmlspecialchars(strip_tags($this->image_path));
         $this->id = htmlspecialchars(strip_tags($this->id));
 
         // Binding de datos
-        $comando->bindParam(':nombres', $this->nombres);
-        $comando->bindParam(':apellidos', $this->apellidos);
-        $comando->bindParam(':direccion', $this->direccion);
-        $comando->bindParam(':telefono', $this->telefono);
-        $comando->bindParam(':foto', $this->foto);
+        $comando->bindParam(':name', $this->name);
+        $comando->bindParam(':phone', $this->phone);
+        $comando->bindParam(':latitude', $this->latitude);
+        $comando->bindParam(':longitude', $this->longitude);
+        $comando->bindParam(':image_path', $this->image_path);
         $comando->bindParam(':id', $this->id);
 
        if($comando->execute())
