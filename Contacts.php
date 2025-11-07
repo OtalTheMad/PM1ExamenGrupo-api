@@ -1,7 +1,7 @@
 <?php
-class Personas
-{
 
+class Contacts
+{
     private $conexion;
     private $table = "contacts";
 
@@ -12,74 +12,60 @@ class Personas
     public $longitude;
     public $image_path;
 
-    // Constructor de la clase personas
     public function __construct($db)
     {
         $this->conexion = $db;
     }
 
-
-    // Create
-    public function createPerson()
+    public function createContact()
     {
-        $consulta = "INSERT INTO 
-                    " . $this->table . "
-                    SET 
+        $query = "INSERT INTO " . $this->table . "
+                  SET 
                     name = :name,
                     phone = :phone,
                     latitude = :latitude,
                     longitude = :longitude,
-                    image_path = :image_path ";
+                    image_path = :image_path";
 
-        $comando = $this->conexion->prepare($consulta);
+        $stmt = $this->conexion->prepare($query);
 
-        // Sanitizacion
         $this->name = htmlspecialchars(strip_tags($this->name));
         $this->phone = htmlspecialchars(strip_tags($this->phone));
         $this->latitude = htmlspecialchars(strip_tags($this->latitude));
         $this->longitude = htmlspecialchars(strip_tags($this->longitude));
         $this->image_path = htmlspecialchars(strip_tags($this->image_path));
 
-        // bind data
-        $comando->bindParam(":name", $this->name);
-        $comando->bindParam(":phone", $this->phone);
-        $comando->bindParam(":latitude", $this->latitude);
-        $comando->bindParam(":longitude", $this->longitude);
-        $comando->bindParam(":image_path", $this->image_path);
+        // Bind parameters
+        $stmt->bindParam(":name", $this->name);
+        $stmt->bindParam(":phone", $this->phone);
+        $stmt->bindParam(":latitude", $this->latitude);
+        $stmt->bindParam(":longitude", $this->longitude);
+        $stmt->bindParam(":image_path", $this->image_path);
 
-        if($comando->execute())
-        {
-            return true;
-        }
-        return false;
+        return $stmt->execute();
     }
 
-    // Read
-     
-    public function GetListPersons()
+    public function getContacts()
     {
-        $consulta = "SELECT * FROM " . $this->table . "";
-        $comando = $this->conexion->prepare($consulta);
-        $comando->execute();
+        $query = "SELECT * FROM " . $this->table;
+        $stmt = $this->conexion->prepare($query);
+        $stmt->execute();
 
-        return $comando;
+        return $stmt;
     }
 
-    // Update
-    
-    public function updatePerson()
+    public function updateContact()
     {
-        $consulta = "UPDATE " . $this->table . " SET 
-                        name = :name,
-                        phone = :phone,
-                        latitude = :latitude,
-                        longitude = :longitude,
-                        image_path = :image_path
-                    WHERE id = :id";
+        $query = "UPDATE " . $this->table . " SET
+                    name = :name,
+                    phone = :phone,
+                    latitude = :latitude,
+                    longitude = :longitude,
+                    image_path = :image_path
+                  WHERE id = :id";
 
-        $comando = $this->conexion->prepare($consulta);
+        $stmt = $this->conexion->prepare($query);
 
-        // Sanitización
         $this->name = htmlspecialchars(strip_tags($this->name));
         $this->phone = htmlspecialchars(strip_tags($this->phone));
         $this->latitude = htmlspecialchars(strip_tags($this->latitude));
@@ -87,44 +73,26 @@ class Personas
         $this->image_path = htmlspecialchars(strip_tags($this->image_path));
         $this->id = htmlspecialchars(strip_tags($this->id));
 
-        // Binding de datos
-        $comando->bindParam(':name', $this->name);
-        $comando->bindParam(':phone', $this->phone);
-        $comando->bindParam(':latitude', $this->latitude);
-        $comando->bindParam(':longitude', $this->longitude);
-        $comando->bindParam(':image_path', $this->image_path);
-        $comando->bindParam(':id', $this->id);
+        $stmt->bindParam(':name', $this->name);
+        $stmt->bindParam(':phone', $this->phone);
+        $stmt->bindParam(':latitude', $this->latitude);
+        $stmt->bindParam(':longitude', $this->longitude);
+        $stmt->bindParam(':image_path', $this->image_path);
+        $stmt->bindParam(':id', $this->id);
 
-       if($comando->execute())
-        {
-            return true;
-        }
-        return false;
+        return $stmt->execute();
     }
 
-
-    // Delete
-
-    public function deletePerson()
+    public function deleteContact()
     {
-        $consulta = "DELETE FROM " . $this->table . " WHERE id = :id";
+        $query = "DELETE FROM " . $this->table . " WHERE id = :id";
+        $stmt = $this->conexion->prepare($query);
 
-        $comando = $this->conexion->prepare($consulta);
-
-        // Sanitización
         $this->id = htmlspecialchars(strip_tags($this->id));
+        $stmt->bindParam(':id', $this->id);
 
-        // Binding
-        $comando->bindParam(':id', $this->id);
-
-         if($comando->execute())
-        {
-            return true;
-        }
-        return false;
+        return $stmt->execute();
     }
-
 }
-
 
 ?>

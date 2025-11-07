@@ -1,4 +1,6 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
@@ -9,43 +11,38 @@ include_once 'database.php';
 include_once 'Contacts.php';
 
 $db = new DataBase();
-$instant = $db->getConnection();
+$conn = $db->getConnection();
 
-$pinst = new Personas($instant);
-$cmd = $pinst->GetListPersons();
-$count = $cmd->rowCount();
+$contacts = new Contacts($conn);
 
-if($count > 0)
-{
-    $personarray = array();
+$stmt = $contacts->getContacts();
+$count = $stmt->rowCount();
 
-    while($row = $cmd->fetch(PDO::FETCH_ASSOC))
-    {
+if ($count > 0) {
+    $contactsArray = array();
+
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         extract($row);
-        $e = array(
+        $contactItem = array(
             "id" => $id,
-            "nombres" => $nombres,
-            "apellidos" => $apellidos,
-            "direccion" => $direccion,
-            "telefono" => $telefono,
-            "foto" => $foto
+            "name" => $name,
+            "phone" => $phone,
+            "latitude" => $latitude,
+            "longitude" => $longitude,
+            "image_path" => $image_path
         );
-
-
-        array_push($personarray, $e);
+        array_push($contactsArray, $contactItem);
     }
 
-
     http_response_code(200);
-    echo json_encode($personarray);
-}
-else
-{
+    echo json_encode($contactsArray, JSON_PRETTY_PRINT);
+} else {
     http_response_code(404);
-    echo json_encode( 
-        array( "issuccess" => false,
-               "message" => "No hay Datos")
+    echo json_encode(
+        array(
+            "success" => false,
+            "message" => "No contacts found"
+        )
     );
 }
-
 ?>
